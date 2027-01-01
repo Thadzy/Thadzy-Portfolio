@@ -238,7 +238,12 @@ export const projects: Project[] = [
     summary: 'Short vertical videos that explain the hexapod gait one idea at a time.',
     work: ['Four parts: the path of one foot, the clock that sets the rhythm, how six legs take turns, and how a clock moves three motors.', 'Animations drawn from the real equations and mixed with recorded robot data.'],
     tools: ['Python', 'Animation'],
-    links: [{ label: 'thadzylabs on Instagram', url: 'https://www.instagram.com/thadzylabs' }],
+    links: [
+      { label: 'Watch part 1, the path of one foot', url: 'https://www.instagram.com/thadzylabs/reel/DhcuYW9pudI/' },
+      { label: 'Watch part 2, what makes the clock tick', url: 'https://www.instagram.com/thadzylabs/reel/Dhj24XrpnbH/' },
+      { label: 'Watch part 3, how six legs take turns', url: 'https://www.instagram.com/thadzylabs/reel/Dhp3Ci3p-Mg/' },
+      { label: 'thadzylabs on Instagram', url: 'https://www.instagram.com/thadzylabs' },
+    ],
     media: [{ kind: 'video', label: 'Part 1, the path of one foot' }, { kind: 'video', label: 'Part 2, what makes the clock tick' }],
   },
   {

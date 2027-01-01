@@ -68,7 +68,7 @@ export const work: Experience[] = [
     text: 'Developed activity-monitoring software for security cameras, and connected large language models with text recognition and fast text-to-speech.',
   },
   {
-    title: 'Participant, SuperAI Engineer Season 4',
+    title: 'SuperAI Engineer Season 4, reached level 3',
     place: 'National artificial intelligence training programme',
     dates: 'January to October 2024',
     year: 2024,
