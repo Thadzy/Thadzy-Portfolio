@@ -1,14 +1,5 @@
 import { defineConfig } from 'vite'
 import react from '@vitejs/plugin-react'
-import tailwindcss from '@tailwindcss/vite'
-import path from "path";
 
-// https://vite.dev/config/
-export default defineConfig({
-  plugins: [react(), tailwindcss()],
-  resolve: {
-    alias: {
-      '@': path.resolve(__dirname, "./src"),
-    },
-  },
-});
+// GitHub Pages serves the site from a folder with the name of the repository
+export default defineConfig(({ command }) => ({ base: command === 'build' ? '/Thadzy-Portfolio/' : '/', plugins: [react()] }))

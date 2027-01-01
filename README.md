@@ -1,54 +1,48 @@
-# React + TypeScript + Vite
+# Thadzy Portfolio
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+My portfolio site, built with React, TypeScript and Vite.
 
-Currently, two official plugins are available:
+## Run it
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Babel](https://babeljs.io/) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
-
-## Expanding the ESLint configuration
-
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
-
-```js
-export default tseslint.config({
-  extends: [
-    // Remove ...tseslint.configs.recommended and replace with this
-    ...tseslint.configs.recommendedTypeChecked,
-    // Alternatively, use this for stricter rules
-    ...tseslint.configs.strictTypeChecked,
-    // Optionally, add this for stylistic rules
-    ...tseslint.configs.stylisticTypeChecked,
-  ],
-  languageOptions: {
-    // other options...
-    parserOptions: {
-      project: ['./tsconfig.node.json', './tsconfig.app.json'],
-      tsconfigRootDir: import.meta.dirname,
-    },
-  },
-})
+```bash
+npm install
+npm run dev
 ```
 
-You can also install [eslint-plugin-react-x](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-dom) for React-specific lint rules:
+`npm run build` makes the public version in `dist/`.
 
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
+## Change the content
 
-export default tseslint.config({
-  plugins: {
-    // Add the react-x and react-dom plugins
-    'react-x': reactX,
-    'react-dom': reactDom,
-  },
-  rules: {
-    // other rules...
-    // Enable its recommended typescript rules
-    ...reactX.configs['recommended-typescript'].rules,
-    ...reactDom.configs.recommended.rules,
-  },
-})
-```
+| What | Where |
+|---|---|
+| Projects | `src/data/projects.ts` |
+| Introduction, experience, papers and skills | `src/data/profile.ts` |
+| Points to confirm before publishing | `src/data/review.private.ts`, kept on my computer only |
+
+Yellow "To confirm" labels show only with `npm run dev`. They are never part of the public version.
+`npm run review` writes the same list to `CONTENT_REVIEW.md`.
+
+## Add a picture or video
+
+1. Open the project page with `npm run dev`. Each placeholder shows the file name it expects.
+2. Put a file with that name in `src/media/`, for example `hexapod-locomotion-1.mp4`.
+
+It replaces the drawing by itself. Until then, a simple drawing of the project stands in (`src/components/Poster.tsx`). Pictures can be jpg, png, webp, avif or gif, and videos can be mp4 or webm.
+Keep videos short and small, because visitors download them.
+
+## Your photo
+
+Put your photo in `src/media` as `me.jpg`, `me.png` or `me.webp`. It appears beside your name, cropped to 4:5. Without it, visitors see only the name. Keep full-size originals in `originals`, which git ignores.
+
+## The robot on the home page
+
+The home page plays a recorded video (`src/robot/walk.mp4`). It shows the real design of the hexapod, and the CAD itself is never published: `studio/model/` is ignored by git and is not part of the site.
+
+To record a new video, on a computer that has the URDF:
+
+1. `uv run studio/build-model.py <folder that holds hexapod_sw_urdf.urdf>` makes a light copy of the model in `studio/model/`.
+2. `studio/record.ts` draws the walk frame by frame. `studio/leg.ts` finds the three joint angles of each leg, inside the joint limits of the URDF.
+
+## Publish
+
+The site runs on GitHub Pages from the `gh-pages` branch, which holds only the result of `npm run build`.
